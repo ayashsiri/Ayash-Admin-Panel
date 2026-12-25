@@ -3,165 +3,865 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#080d19">
-<title>AYASH • Control Center</title>
+<meta name="theme-color" content="#040b17">
+<title>AYASH | Admin Control Center</title>
+
 <style>
-:root{--bg:#080d19;--panel:#101a2b;--panel2:#0d1626;--line:rgba(153,180,220,.14);--muted:#8fa1bd;--text:#eef5ff;--blue:#5b8cff;--cyan:#43e2e8;--green:#43d6a0;--red:#ff7185;--shadow:0 24px 70px #0008}
-*{box-sizing:border-box}html{min-height:100%;background:var(--bg)}body{margin:0;min-height:100vh;color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(900px 550px at 8% -10%,#18366a55,transparent 60%),radial-gradient(700px 500px at 100% 10%,#124e5550,transparent 58%),var(--bg)}
-button,input,textarea{font:inherit}button{cursor:pointer}.hidden{display:none!important}.muted{color:var(--muted)}.eyebrow{font-size:10px;letter-spacing:2.4px;text-transform:uppercase;color:#8fa9d0;font-weight:800}
-.login-wrap{min-height:100vh;display:grid;place-items:center;padding:24px;position:relative;overflow:hidden}.orb{position:absolute;border-radius:50%;filter:blur(2px);pointer-events:none}.orb.one{width:280px;height:280px;background:#3d78ff18;top:8%;left:4%}.orb.two{width:340px;height:340px;background:#30d6d015;bottom:-12%;right:2%}
-.login-card{width:min(100%,440px);position:relative;z-index:1;border:1px solid #a9c5f126;background:linear-gradient(145deg,#14223aee,#0b1424f5);border-radius:28px;padding:clamp(24px,6vw,38px);box-shadow:var(--shadow);backdrop-filter:blur(18px)}
-.brand{display:flex;align-items:center;gap:13px;margin-bottom:30px}.brand-mark{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(140deg,#5b8cff,#31d8d5);color:#061322;font-weight:1000;font-size:21px;box-shadow:0 8px 30px #4c9dff55}.brand-name{font-size:15px;font-weight:900;letter-spacing:1.8px}.brand-sub{font-size:10px;color:#91a7c8;letter-spacing:1.5px;margin-top:3px}
-.login-title{font-size:clamp(27px,7vw,34px);line-height:1.12;letter-spacing:-1.2px;margin:0 0 9px}.login-desc{font-size:13px;line-height:1.65;color:var(--muted);margin:0 0 27px}
-.field{margin:16px 0}.field label{display:block;font-size:11px;font-weight:800;color:#b8c9e2;margin:0 0 8px;letter-spacing:.5px}.input-wrap{position:relative}.field input,.field textarea{width:100%;border:1px solid #8ba8d326;background:#091323;color:#f3f7ff;border-radius:13px;padding:14px 15px;outline:none;transition:.2s}.field input{height:50px}.field input:focus,.field textarea:focus{border-color:#5b9dff;box-shadow:0 0 0 3px #5b8cff20}.field input::placeholder,.field textarea::placeholder{color:#60728d}.password-input{padding-right:74px!important}.show-pass{position:absolute;right:10px;top:50%;transform:translateY(-50%);border:0;background:#1a2a42;color:#9fb8dd;border-radius:8px;padding:7px 9px;font-size:10px;font-weight:800}
-.primary{width:100%;height:51px;border:0;border-radius:13px;background:linear-gradient(100deg,#5c8dff,#36cbd9);color:#061322;font-weight:950;letter-spacing:.5px;box-shadow:0 10px 28px #367ee844;transition:.2s}.primary:hover{transform:translateY(-1px);filter:brightness(1.08)}.primary:disabled{opacity:.6;cursor:wait;transform:none}.login-foot{display:flex;justify-content:space-between;gap:10px;margin-top:22px;font-size:10px;color:#7185a4}.secure{display:flex;align-items:center;gap:6px}.secure i{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
-.notice{font-size:12px;line-height:1.5;padding:11px 13px;border-radius:11px;margin:13px 0 0;display:none}.notice.error{display:block;color:#ffb4bf;background:#ff647d14;border:1px solid #ff647d30}.notice.success{display:block;color:#9df1ce;background:#35d99c12;border:1px solid #35d99c30}
-.app{min-height:100vh;display:flex}.sidebar{width:250px;flex-shrink:0;background:#0a1322;border-right:1px solid var(--line);padding:22px 16px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}.sidebar .brand{padding:0 8px;margin-bottom:34px}.nav-label{font-size:9px;letter-spacing:2px;color:#637997;font-weight:900;padding:0 12px;margin:12px 0}.nav-btn{width:100%;border:1px solid transparent;background:transparent;color:#91a4c1;padding:12px;border-radius:12px;text-align:left;display:flex;align-items:center;gap:12px;font-size:12px;font-weight:750;margin:3px 0}.nav-btn.active,.nav-btn:hover{background:linear-gradient(90deg,#5b8cff20,#43e2e810);border-color:#5b8cff25;color:#eaf3ff}.nav-ico{width:25px;height:25px;border-radius:8px;display:grid;place-items:center;background:#17263d;color:#8fb4ff;font-size:13px}.side-bottom{margin-top:auto;border-top:1px solid var(--line);padding:16px 7px 0}.admin-mini{display:flex;align-items:center;gap:10px}.avatar{width:34px;height:34px;border-radius:12px;background:linear-gradient(140deg,#5b8cff,#43e2e8);color:#071321;display:grid;place-items:center;font-weight:1000}.admin-mini strong{display:block;font-size:11px}.admin-mini small{font-size:10px;color:#7f94b4}
-.main{min-width:0;flex:1;padding:26px clamp(16px,3vw,38px) 40px;max-width:1600px;margin:0 auto}.topbar{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:28px}.top-left{display:flex;align-items:center;gap:12px}.page-title{font-size:clamp(22px,3vw,29px);font-weight:900;letter-spacing:-.8px;margin:0}.page-sub{font-size:11px;color:var(--muted);margin-top:5px}.top-actions{display:flex;gap:9px;align-items:center}.icon-btn,.soft-btn{border:1px solid var(--line);background:#111d30;color:#b9cbe5;border-radius:11px;padding:10px 13px;font-size:11px;font-weight:800}.icon-btn{display:none}.soft-btn:hover{border-color:#5b8cff66;color:white}.content-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:22px}.stat{padding:19px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#142239,#0d1728);position:relative;overflow:hidden}.stat:after{content:"";position:absolute;width:100px;height:100px;border-radius:50%;right:-35px;top:-40px;background:#5b8cff12}.stat-head{display:flex;justify-content:space-between;align-items:center;color:#9db0cc;font-size:11px;font-weight:700}.stat-icon{width:30px;height:30px;border-radius:10px;background:#5b8cff20;color:#8db3ff;display:grid;place-items:center}.stat-value{font-size:30px;font-weight:950;letter-spacing:-1px;margin-top:15px}.stat-note{font-size:10px;color:#7186a6;margin-top:3px}
-.panel{border:1px solid var(--line);background:linear-gradient(145deg,#111e31,#0c1626);border-radius:18px;padding:19px;margin-bottom:18px}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:17px}.panel-title{font-size:14px;font-weight:900;margin:0}.panel-desc{font-size:10px;color:#8094b3;margin-top:4px}.toolbar{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.search{height:38px;min-width:190px;max-width:260px;border:1px solid var(--line);border-radius:10px;background:#091323;color:white;padding:0 12px;outline:none;font-size:11px}.search:focus{border-color:#5b8cff}.add-btn{border:0;background:linear-gradient(100deg,#5b8cff,#3bd0d9);color:#061322;border-radius:10px;padding:11px 14px;font-size:11px;font-weight:950}
-.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:650px}th{text-align:left;color:#7186a6;font-size:9px;letter-spacing:1.3px;text-transform:uppercase;padding:11px 10px;border-bottom:1px solid var(--line)}td{padding:13px 10px;border-bottom:1px solid #ffffff0b;font-size:11px;color:#d6e2f4}tr:last-child td{border-bottom:0}.app-name{font-weight:850}.app-version{color:#8195b4;font-size:10px;margin-top:3px}.status{display:inline-flex;align-items:center;gap:6px;padding:6px 9px;border-radius:30px;font-size:9px;font-weight:900}.status:before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor}.published{color:#66e0b0;background:#38d99c14}.unpublished{color:#ffb86d;background:#ffb86d14}.actions{display:flex;gap:6px}.small-btn{border:1px solid var(--line);background:#15243a;color:#bcd0ec;border-radius:8px;padding:7px 9px;font-size:9px;font-weight:800}.small-btn.danger{color:#ff91a0}.empty{padding:35px 12px;text-align:center;color:#7186a6;font-size:12px}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 13px}.field.full{grid-column:1/-1}.field textarea{min-height:86px;resize:vertical}.check-row{display:flex;align-items:center;gap:9px;color:#b7c9e3;font-size:11px;margin:5px 0 18px}.check-row input{accent-color:#5b8cff;width:16px;height:16px}.modal-backdrop{position:fixed;inset:0;background:#020711c9;backdrop-filter:blur(7px);z-index:10;display:grid;place-items:center;padding:16px}.modal{width:min(100%,570px);max-height:90vh;overflow:auto;border:1px solid #a9c5f126;background:#101c30;border-radius:20px;padding:22px;box-shadow:var(--shadow)}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.modal-head h2{font-size:17px;margin:0}.close{border:1px solid var(--line);background:#17263d;color:#b9cbe5;border-radius:9px;width:32px;height:32px}.modal-actions{display:flex;gap:9px;justify-content:flex-end}.modal-actions button{width:auto;padding:0 18px;height:40px}.toast{position:fixed;right:18px;bottom:18px;z-index:20;max-width:min(380px,calc(100vw - 36px));padding:13px 16px;border-radius:12px;background:#172840;border:1px solid #5b8cff55;color:#eaf3ff;box-shadow:var(--shadow);font-size:12px;display:none}.toast.show{display:block}.toast.bad{border-color:#ff718566;color:#ffb5c0}
-@media(max-width:850px){.sidebar{width:215px}.content-grid{gap:10px}.main{padding:20px 16px 32px}}
-@media(max-width:650px){.app{display:block}.sidebar{position:fixed;z-index:8;left:-270px;top:0;width:250px;transition:left .25s;box-shadow:var(--shadow)}.sidebar.open{left:0}.icon-btn{display:block}.main{padding:17px 13px 30px}.topbar{margin-bottom:20px}.top-actions .soft-btn{padding:9px}.content-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.stat{padding:12px 10px;border-radius:14px}.stat-head{font-size:9px;display:block}.stat-icon{margin-bottom:8px;width:26px;height:26px}.stat-value{font-size:23px;margin-top:9px}.stat-note{font-size:8px}.panel{padding:14px;border-radius:15px}.panel-head{align-items:flex-start;flex-direction:column}.toolbar{width:100%}.search{flex:1;min-width:0;max-width:none}.add-btn{white-space:nowrap}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.login-card{border-radius:23px}.login-foot{font-size:9px}}
+:root{
+--bg:#040b17;--panel:#0c192b;--panel2:#101f35;
+--line:#263f59;--muted:#8297b0;--text:#eef7ff;
+--blue:#078cff;--cyan:#00dce7;--green:#00e6a0;
+--red:#ff526b;--shadow:0 24px 70px #0009;
+}
+*{box-sizing:border-box}
+html{min-height:100%;background:var(--bg)}
+body{
+margin:0;min-height:100vh;color:var(--text);
+font-family:Arial,Helvetica,sans-serif;
+background:
+radial-gradient(ellipse at 10% 0%,#087dff22,transparent 40%),
+radial-gradient(ellipse at 100% 100%,#00dce711,transparent 38%),
+var(--bg);
+}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+.muted{color:var(--muted)}
+.eyebrow{font-size:9px;letter-spacing:2.5px;color:var(--cyan);font-weight:900}
+
+/* ANIMATED BACKGROUND */
+body:before{
+content:"";position:fixed;inset:0;pointer-events:none;
+background-image:
+linear-gradient(#168cff08 1px,transparent 1px),
+linear-gradient(90deg,#168cff08 1px,transparent 1px);
+background-size:38px 38px;
+}
+body:after{
+content:"";position:fixed;inset:-50%;
+pointer-events:none;opacity:.13;
+background:conic-gradient(from 0deg,transparent,#078cff22,transparent,#00dce722,transparent);
+animation:ambient 22s linear infinite;
+}
+@keyframes ambient{to{transform:rotate(360deg)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes pulse{0%,100%{box-shadow:0 0 12px #00dce733}50%{box-shadow:0 0 30px #00dce766}}
+@keyframes scan{0%{transform:translateY(-100%)}100%{transform:translateY(500%)}}
+@keyframes appear{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* BRAND */
+.brand{display:flex;align-items:center;gap:12px}
+.brand-mark{
+width:46px;height:46px;border-radius:14px;
+display:grid;place-items:center;
+background:linear-gradient(140deg,#078cff,#00dce7);
+color:#041321;font-size:21px;font-weight:1000;
+box-shadow:0 0 27px #078cff44;
+border:1px solid #ffffff30;
+}
+.brand-name{font-size:14px;font-weight:950;letter-spacing:1.5px}
+.brand-sub{font-size:9px;color:#8ca8c8;letter-spacing:2px;margin-top:5px}
+
+/* LOGIN */
+.login-wrap{
+min-height:100vh;display:grid;place-items:center;
+padding:22px;position:relative;overflow:hidden;z-index:1;
+}
+.orb{position:absolute;border-radius:50%;pointer-events:none;filter:blur(2px)}
+.orb.one{width:310px;height:310px;top:5%;left:-80px;background:#087dff1c;animation:float 8s ease-in-out infinite}
+.orb.two{width:350px;height:350px;bottom:-100px;right:-80px;background:#00dce71a;animation:float 10s ease-in-out infinite reverse}
+.login-card{
+width:min(100%,430px);position:relative;overflow:hidden;
+padding:clamp(23px,6vw,37px);
+border:1px solid #4b91c944;border-radius:25px;
+background:linear-gradient(145deg,#11243bed,#091526f5);
+box-shadow:var(--shadow),0 0 45px #078cff0c;
+backdrop-filter:blur(18px);
+animation:appear .7s ease both;
+}
+.login-card:before{
+content:"";position:absolute;left:0;right:0;top:0;height:2px;
+background:linear-gradient(90deg,transparent,var(--blue),var(--cyan),transparent);
+}
+.login-card:after{
+content:"";position:absolute;left:0;right:0;height:70px;top:-100px;
+background:linear-gradient(transparent,#00dce70a,transparent);
+animation:scan 7s linear infinite;pointer-events:none;
+}
+.login-brand{margin-bottom:32px}
+.security-emblem{
+width:82px;height:82px;margin:28px auto 23px;
+display:grid;place-items:center;position:relative;
+border-radius:25px;font-size:32px;
+background:linear-gradient(145deg,#078cff20,#00dce715);
+border:1px solid #00dce755;
+animation:pulse 3s ease-in-out infinite;
+}
+.security-emblem:before{
+content:"";position:absolute;inset:-8px;border-radius:29px;
+border:1px dashed #00dce744;animation:spin 18s linear infinite;
+}
+.login-title{text-align:center;font-size:29px;letter-spacing:-1px;margin:0 0 10px}
+.login-desc{text-align:center;font-size:12px;line-height:1.7;color:var(--muted);margin:0 auto 25px;max-width:310px}
+.login-tag{
+display:table;margin:0 auto 12px;padding:7px 12px;
+border:1px solid #00dce733;border-radius:30px;
+color:var(--cyan);font-size:9px;letter-spacing:1.5px;font-weight:900;
+}
+.field{margin:16px 0}
+.field label{display:block;font-size:10px;font-weight:900;color:#b8c9e2;margin:0 0 8px;letter-spacing:1px}
+.input-wrap{position:relative}
+.field input,.field textarea{
+width:100%;border:1px solid #8ba8d326;
+background:#071323;color:#f3f7ff;border-radius:12px;
+padding:14px 15px;outline:none;transition:.2s;
+}
+.field input{height:49px}
+.field input:focus,.field textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #00dce718}
+.field input::placeholder,.field textarea::placeholder{color:#60728d}
+.password-input{padding-right:75px!important}
+.show-pass{
+position:absolute;right:9px;top:50%;transform:translateY(-50%);
+border:1px solid #263f59;background:#14243a;color:#a9c6e7;
+border-radius:8px;padding:7px 10px;font-size:9px;font-weight:900;
+}
+.primary{
+width:100%;height:49px;border:0;border-radius:11px;
+background:linear-gradient(100deg,#078cff,#00cbdc);
+color:#041321;font-weight:950;font-size:11px;letter-spacing:1px;
+box-shadow:0 8px 25px #078cff33;transition:.2s;
+}
+.primary:hover{filter:brightness(1.12);transform:translateY(-2px)}
+.primary:disabled{opacity:.55;cursor:wait;transform:none}
+.login-foot{
+display:flex;justify-content:space-between;gap:8px;
+margin-top:23px;font-size:9px;color:#7186a6;
+}
+.secure{display:flex;align-items:center;gap:7px}
+.secure i,.online i{
+width:7px;height:7px;border-radius:50%;
+background:var(--green);box-shadow:0 0 10px var(--green);
+}
+.notice{font-size:11px;line-height:1.5;padding:11px 13px;border-radius:10px;margin:13px 0 0;display:none}
+.notice.error{display:block;color:#ffb4bf;background:#ff647d14;border:1px solid #ff647d30}
+.notice.success{display:block;color:#9df1ce;background:#35d99c12;border:1px solid #35d99c30}
+
+/* DASHBOARD */
+.app{min-height:100vh;display:flex;position:relative;z-index:1}
+.sidebar{
+width:245px;flex-shrink:0;background:#081424;
+border-right:1px solid var(--line);padding:21px 15px;
+display:flex;flex-direction:column;position:sticky;top:0;height:100vh;
+}
+.sidebar .brand{padding:0 8px;margin-bottom:33px}
+.nav-label{font-size:9px;letter-spacing:2px;color:#637997;font-weight:900;padding:0 12px;margin:12px 0}
+.nav-btn{
+width:100%;border:1px solid transparent;background:transparent;
+color:#91a4c1;padding:12px;border-radius:11px;text-align:left;
+display:flex;align-items:center;gap:12px;font-size:11px;font-weight:800;margin:3px 0;transition:.2s;
+}
+.nav-btn.active,.nav-btn:hover{
+background:linear-gradient(90deg,#078cff20,#00dce710);
+border-color:#078cff35;color:#eaf3ff;
+}
+  .nav-ico{
+width:27px;height:27px;border-radius:8px;display:grid;place-items:center;
+background:#172b43;color:#8fc9ff;font-size:14px;
+}
+.side-bottom{margin-top:auto;border-top:1px solid var(--line);padding:16px 7px 0}
+.admin-mini{display:flex;align-items:center;gap:10px}
+.avatar{
+width:36px;height:36px;border-radius:11px;
+background:linear-gradient(140deg,#078cff,#00dce7);
+color:#041321;display:grid;place-items:center;font-weight:1000;
+}
+.admin-mini strong{display:block;font-size:11px}
+.admin-mini small{font-size:9px;color:#7f94b4}
+.main{min-width:0;flex:1;padding:25px clamp(15px,3vw,36px) 40px;max-width:1600px;margin:0 auto}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:26px}
+.top-left{display:flex;align-items:center;gap:12px}
+.page-title{font-size:clamp(22px,3vw,28px);font-weight:950;letter-spacing:-.7px;margin:0}
+.page-sub{font-size:10px;color:var(--muted);margin-top:6px}
+.top-actions{display:flex;gap:8px;align-items:center}
+.icon-btn,.soft-btn{
+border:1px solid var(--line);background:#111f33;color:#b9cbe5;
+border-radius:10px;padding:10px 12px;font-size:10px;font-weight:850;
+}
+.icon-btn{display:none}
+.soft-btn:hover{border-color:#00dce766;color:white}
+.content-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-bottom:20px}
+.stat{
+padding:18px;border:1px solid var(--line);border-radius:16px;
+background:linear-gradient(145deg,#14263f,#0b1729);
+position:relative;overflow:hidden;animation:appear .45s ease both;
+}
+.stat:after{
+content:"";position:absolute;width:100px;height:100px;border-radius:50%;
+right:-35px;top:-40px;background:#078cff12;
+}
+.stat-head{display:flex;justify-content:space-between;align-items:center;color:#9db0cc;font-size:10px;font-weight:800}
+.stat-icon{width:30px;height:30px;border-radius:9px;background:#078cff20;color:#8dbbff;display:grid;place-items:center}
+.stat-value{font-size:29px;font-weight:950;letter-spacing:-1px;margin-top:14px}
+.stat-note{font-size:9px;color:#7186a6;margin-top:4px}
+.panel{
+border:1px solid var(--line);
+background:linear-gradient(145deg,#111f33,#0a1627);
+border-radius:17px;padding:18px;margin-bottom:17px;
+box-shadow:0 12px 35px #0002;
+}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.panel-title{font-size:13px;font-weight:950;margin:0}
+.panel-desc{font-size:9px;color:#8094b3;margin-top:5px}
+.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.search{
+height:37px;min-width:180px;max-width:260px;
+border:1px solid var(--line);border-radius:9px;background:#071323;
+color:white;padding:0 11px;outline:none;font-size:10px;
+}
+.search:focus{border-color:var(--cyan)}
+.add-btn{
+border:0;background:linear-gradient(100deg,#078cff,#00cbdc);
+color:#041321;border-radius:9px;padding:11px 13px;font-size:10px;font-weight:950;
+}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:620px}
+th{text-align:left;color:#7186a6;font-size:9px;letter-spacing:1.2px;text-transform:uppercase;padding:11px 9px;border-bottom:1px solid var(--line)}
+td{padding:13px 9px;border-bottom:1px solid #ffffff0b;font-size:10px;color:#d6e2f4}
+tr:last-child td{border-bottom:0}
+.app-name{font-weight:900}
+.app-version{color:#8195b4;font-size:9px;margin-top:4px}
+.status{display:inline-flex;align-items:center;gap:6px;padding:6px 9px;border-radius:30px;font-size:9px;font-weight:900}
+.status:before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor}
+.published{color:#66e0b0;background:#38d99c14}
+.unpublished{color:#ffb86d;background:#ffb86d14}
+.actions{display:flex;gap:5px}
+.small-btn{border:1px solid var(--line);background:#152740;color:#bcd0ec;border-radius:7px;padding:7px 8px;font-size:9px;font-weight:850}
+.small-btn.danger{color:#ff91a0}
+.empty{padding:32px 12px;text-align:center;color:#7186a6;font-size:11px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.field.full{grid-column:1/-1}
+.field textarea{min-height:85px;resize:vertical}
+.check-row{display:flex;align-items:center;gap:9px;color:#b7c9e3;font-size:10px;margin:5px 0 18px}
+.check-row input{accent-color:#078cff;width:16px;height:16px}
+.modal-backdrop{
+position:fixed;inset:0;background:#020711d9;backdrop-filter:blur(7px);
+z-index:10;display:grid;place-items:center;padding:15px;
+}
+.modal{
+width:min(100%,560px);max-height:90vh;overflow:auto;
+border:1px solid #4b91c944;background:#101e32;
+border-radius:18px;padding:21px;box-shadow:var(--shadow);
+}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}
+.modal-head h2{font-size:16px;margin:0}
+.close{border:1px solid var(--line);background:#172b43;color:#b9cbe5;border-radius:8px;width:31px;height:31px}
+.modal-actions{display:flex;gap:8px;justify-content:flex-end}
+.modal-actions button{width:auto;padding:0 17px;height:39px}
+.toast{
+position:fixed;right:17px;bottom:17px;z-index:20;
+max-width:min(380px,calc(100vw - 34px));padding:13px 15px;
+border-radius:11px;background:#172840;border:1px solid #078cff66;
+color:#eaf3ff;box-shadow:var(--shadow);font-size:11px;display:none;
+}
+.toast.show{display:block}
+.toast.bad{border-color:#ff718566;color:#ffb5c0}
+
+@media(max-width:850px){
+.sidebar{width:215px}
+.main{padding:20px 15px 30px}
+}
+@media(max-width:650px){
+.app{display:block}
+.sidebar{
+position:fixed;z-index:8;left:-270px;top:0;width:250px;
+transition:left .25s;box-shadow:var(--shadow);
+}
+.sidebar.open{left:0}
+.icon-btn{display:block}
+.main{padding:16px 12px 28px}
+.topbar{margin-bottom:19px}
+.content-grid{gap:7px}
+.stat{padding:12px 9px;border-radius:13px}
+.stat-head{font-size:8px;display:block}
+.stat-icon{margin-bottom:8px;width:25px;height:25px}
+.stat-value{font-size:22px;margin-top:8px}
+.stat-note{font-size:8px}
+.panel{padding:13px;border-radius:14px}
+.panel-head{align-items:flex-start;flex-direction:column}
+.toolbar{width:100%}
+.search{flex:1;min-width:0;max-width:none}
+.add-btn{white-space:nowrap}
+.form-grid{grid-template-columns:1fr}
+.field.full{grid-column:auto}
+.top-actions .soft-btn{padding:9px}
+}
 </style>
 </head>
 <body>
+
+<!-- LOGIN SCREEN -->
 <section id="loginScreen" class="login-wrap">
-  <div class="orb one"></div><div class="orb two"></div>
+  <div class="orb one"></div>
+  <div class="orb two"></div>
+
   <div class="login-card">
-    <div class="brand"><div class="brand-mark">A</div><div><div class="brand-name">AYASH PANELS</div><div class="brand-sub">PRIVATE CONTROL CENTER</div></div></div>
-    <div class="eyebrow">Administrator access</div>
-    <h1 class="login-title">Welcome back<span style="color:var(--cyan)">.</span></h1>
-    <p class="login-desc">Sign in to manage your apps, releases and store visibility from one secure workspace.</p>
+    <div class="brand login-brand">
+      <div class="brand-mark">A</div>
+      <div>
+        <div class="brand-name">AYASH PANELS STORE</div>
+        <div class="brand-sub">PRIVATE CONTROL CENTER</div>
+      </div>
+    </div>
+
+    <div class="login-tag">● ADMIN AUTHENTICATION</div>
+    <div class="security-emblem">🔐</div>
+
+    <h1 class="login-title">Welcome Back<span style="color:var(--cyan)">.</span></h1>
+    <p class="login-desc">
+      Authorized administrator access only.
+      Enter your security password to unlock the control center.
+    </p>
+
     <form id="loginForm">
-      <div class="field"><label for="password">ADMIN PASSWORD</label><div class="input-wrap"><input id="password" type="password" class="password-input" placeholder="Enter your admin password" autocomplete="current-password" required><button class="show-pass" type="button" id="togglePass">SHOW</button></div></div>
-      <button class="primary" id="loginBtn" type="submit">UNLOCK CONTROL CENTER&nbsp; →</button>
+      <div class="field">
+        <label>ADMINISTRATOR ID</label>
+        <input value="AYASH ADMINISTRATOR" disabled
+          style="opacity:.75;letter-spacing:1px;font-size:11px">
+      </div>
+
+      <div class="field">
+        <label for="password">SECURITY PASSWORD</label>
+        <div class="input-wrap">
+          <input id="password" type="password"
+            class="password-input"
+            placeholder="Enter your admin password"
+            autocomplete="current-password" required>
+          <button class="show-pass" type="button" id="togglePass">SHOW</button>
+        </div>
+      </div>
+
+      <button class="primary" id="loginBtn" type="submit">
+        UNLOCK CONTROL CENTER &nbsp; →
+      </button>
       <div id="loginNotice" class="notice"></div>
     </form>
-    <div class="login-foot"><span class="secure"><i></i> Protected admin session</span><span>AYASH • PANEL v2</span></div>
+
+    <div class="login-foot">
+      <span class="secure"><i></i> Secure admin session</span>
+      <span>AYASH • PRIVATE</span>
+    </div>
   </div>
 </section>
 
+<!-- DASHBOARD -->
 <section id="dashboard" class="app hidden">
   <aside class="sidebar" id="sidebar">
-    <div class="brand"><div class="brand-mark">A</div><div><div class="brand-name">AYASH PANELS</div><div class="brand-sub">CONTROL CENTER</div></div></div>
+    <div class="brand">
+      <div class="brand-mark">A</div>
+      <div>
+        <div class="brand-name">AYASH PANELS</div>
+        <div class="brand-sub">CONTROL CENTER</div>
+      </div>
+    </div>
+
     <div class="nav-label">WORKSPACE</div>
     <button class="nav-btn active" id="navDashboard"><span class="nav-ico">⌂</span> Overview</button>
     <button class="nav-btn" id="navApps"><span class="nav-ico">▦</span> App Management</button>
+
     <div class="nav-label" style="margin-top:24px">SYSTEM</div>
     <button class="nav-btn" id="navHealth"><span class="nav-ico">⌁</span> API Connection</button>
-    <div class="side-bottom"><div class="admin-mini"><div class="avatar">A</div><div><strong>Administrator</strong><small>Authorized access</small></div></div><button class="nav-btn" id="logoutBtn" style="margin-top:15px;color:#ff9aaa"><span class="nav-ico" style="color:#ff9aaa">↪</span> Sign out</button></div>
+
+    <div class="side-bottom">
+      <div class="admin-mini">
+        <div class="avatar">A</div>
+        <div><strong>Administrator</strong><small>Authorized access</small></div>
+      </div>
+      <button class="nav-btn" id="logoutBtn" style="margin-top:15px;color:#ff9aaa">
+        <span class="nav-ico" style="color:#ff9aaa">↪</span> Sign out
+      </button>
+    </div>
   </aside>
+  
   <main class="main">
-    <header class="topbar"><div class="top-left"><button class="icon-btn" id="menuBtn">☰</button><div><h1 class="page-title" id="pageTitle">Overview</h1><div class="page-sub" id="pageSub">Your store activity at a glance.</div></div></div><div class="top-actions"><button class="soft-btn" id="refreshBtn">↻ &nbsp;Refresh</button><button class="soft-btn" id="topLogout">Sign out</button></div></header>
+    <header class="topbar">
+      <div class="top-left">
+        <button class="icon-btn" id="menuBtn">☰</button>
+        <div>
+          <h1 class="page-title" id="pageTitle">Overview</h1>
+          <div class="page-sub" id="pageSub">Your store activity at a glance.</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="soft-btn" id="refreshBtn">↻ Refresh</button>
+        <button class="soft-btn" id="topLogout">Sign out</button>
+      </div>
+    </header>
+
     <div id="overviewView">
       <div class="content-grid">
-        <div class="stat"><div class="stat-head"><span>TOTAL APPS</span><span class="stat-icon">▦</span></div><div class="stat-value" id="totalCount">—</div><div class="stat-note">Apps in your database</div></div>
-        <div class="stat"><div class="stat-head"><span>PUBLISHED</span><span class="stat-icon" style="color:var(--green)">✓</span></div><div class="stat-value" id="publishedCount">—</div><div class="stat-note">Visible in public store</div></div>
-        <div class="stat"><div class="stat-head"><span>HIDDEN</span><span class="stat-icon" style="color:#ffbd70">◌</span></div><div class="stat-value" id="hiddenCount">—</div><div class="stat-note">Not published yet</div></div>
+        <div class="stat">
+          <div class="stat-head"><span>TOTAL APPS</span><span class="stat-icon">▦</span></div>
+          <div class="stat-value" id="totalCount">—</div>
+          <div class="stat-note">Apps in your database</div>
+        </div>
+        <div class="stat">
+          <div class="stat-head"><span>PUBLISHED</span><span class="stat-icon" style="color:var(--green)">✓</span></div>
+          <div class="stat-value" id="publishedCount">—</div>
+          <div class="stat-note">Visible in public store</div>
+        </div>
+        <div class="stat">
+          <div class="stat-head"><span>HIDDEN</span><span class="stat-icon" style="color:#ffbd70">◌</span></div>
+          <div class="stat-value" id="hiddenCount">—</div>
+          <div class="stat-note">Not published yet</div>
+        </div>
       </div>
-      <section class="panel"><div class="panel-head"><div><h2 class="panel-title">Recent app inventory</h2><div class="panel-desc">Manage your latest store entries.</div></div><button class="add-btn" id="addFromOverview">＋ Add new app</button></div><div id="overviewTable"></div></section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">Recent App Inventory</h2>
+            <div class="panel-desc">Manage your latest store entries.</div>
+          </div>
+          <button class="add-btn" id="addFromOverview">＋ Add New App</button>
+        </div>
+        <div id="overviewTable"></div>
+      </section>
     </div>
+
     <div id="appsView" class="hidden">
-      <section class="panel"><div class="panel-head"><div><h2 class="panel-title">App management</h2><div class="panel-desc">Create, update and control app visibility.</div></div><div class="toolbar"><input id="searchInput" class="search" placeholder="Search apps..."><button class="add-btn" id="addAppBtn">＋ Add app</button></div></div><div id="appsTable"></div></section>
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">App Management</h2>
+            <div class="panel-desc">Create, update and control app visibility.</div>
+          </div>
+          <div class="toolbar">
+            <input id="searchInput" class="search" placeholder="Search apps...">
+            <button class="add-btn" id="addAppBtn">＋ Add App</button>
+          </div>
+        </div>
+        <div id="appsTable"></div>
+      </section>
     </div>
-    <div id="healthView" class="hidden">
-      <section class="panel"><div class="panel-head"><div><h2 class="panel-title">API connection</h2><div class="panel-desc">Live status from your Cloudflare Worker.</div></div><span id="healthBadge" class="status unpublished">Checking</span></div><p id="healthText" class="muted" style="font-size:12px;line-height:1.7">Checking API connection…</p><button class="soft-btn" id="checkHealth">Check connection again</button></section>
+        <div id="healthView" class="hidden">
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">API Connection</h2>
+            <div class="panel-desc">Live status from your Cloudflare Worker.</div>
+          </div>
+          <span id="healthBadge" class="status unpublished">Checking</span>
+        </div>
+        <p id="healthText" class="muted" style="font-size:12px;line-height:1.7">
+          Checking API connection…
+        </p>
+        <button class="soft-btn" id="checkHealth">Check Connection Again</button>
+      </section>
     </div>
   </main>
 </section>
 
-<div id="modalBackdrop" class="modal-backdrop hidden"><div class="modal"><div class="modal-head"><h2 id="modalTitle">Add app</h2><button class="close" id="closeModal">✕</button></div><form id="appForm"><input type="hidden" id="appId"><div class="form-grid">
-  <div class="field"><label>APP NAME *</label><input id="appName" required maxlength="100" placeholder="Example: Panel Pro"></div>
-  <div class="field"><label>VERSION</label><input id="appVersion" maxlength="30" placeholder="1.0.0"></div>
-  <div class="field full"><label>ICON IMAGE URL</label><input id="iconUrl" type="url" placeholder="https://example.com/icon.png"></div>
-  <div class="field full"><label>APK DOWNLOAD URL *</label><input id="apkUrl" type="url" required placeholder="https://example.com/app.apk"></div>
-  <div class="field full"><label>TUTORIAL URL</label><input id="tutorialUrl" type="url" placeholder="https://youtube.com/..."></div>
-  <div class="field full"><label>DESCRIPTION</label><textarea id="description" maxlength="1000" placeholder="Write a short app description..."></textarea></div>
-</div><label class="check-row"><input type="checkbox" id="published" checked> Publish this app in the public store</label><div class="modal-actions"><button type="button" class="soft-btn" id="cancelModal">Cancel</button><button type="submit" class="primary" id="saveAppBtn">Save app</button></div></form></div></div>
+<!-- APP MODAL -->
+<div id="modalBackdrop" class="modal-backdrop hidden">
+  <div class="modal">
+    <div class="modal-head">
+      <h2 id="modalTitle">Add App</h2>
+      <button class="close" id="closeModal">✕</button>
+    </div>
+    <form id="appForm">
+      <input type="hidden" id="appId">
+      <div class="form-grid">
+        <div class="field">
+          <label>APP NAME *</label>
+          <input id="appName" required maxlength="100" placeholder="Example: Panel Pro">
+        </div>
+        <div class="field">
+          <label>VERSION</label>
+          <input id="appVersion" maxlength="30" placeholder="1.0.0">
+        </div>
+        <div class="field full">
+          <label>ICON IMAGE URL</label>
+          <input id="iconUrl" type="url" placeholder="https://example.com/icon.png">
+        </div>
+        <div class="field full">
+          <label>APK DOWNLOAD URL *</label>
+          <input id="apkUrl" type="url" required placeholder="https://example.com/app.apk">
+        </div>
+        <div class="field full">
+          <label>TUTORIAL URL</label>
+          <input id="tutorialUrl" type="url" placeholder="https://youtube.com/...">
+        </div>
+        <div class="field full">
+          <label>DESCRIPTION</label>
+          <textarea id="description" maxlength="1000" placeholder="Write a short app description..."></textarea>
+        </div>
+      </div>
+      <label class="check-row">
+        <input type="checkbox" id="published" checked>
+        Publish this app in the public store
+      </label>
+      <div class="modal-actions">
+        <button type="button" class="soft-btn" id="cancelModal">Cancel</button>
+        <button type="submit" class="primary" id="saveAppBtn">Save App</button>
+      </div>
+    </form>
+  </div>
+</div>
+
 <div id="toast" class="toast"></div>
 
 <script>
 (() => {
 'use strict';
+
 const API_BASE = 'https://ayashsiri-key-api.ayaskanta98.workers.dev';
 const ADMIN_USERNAME = 'ayashsiri';
 const TOKEN_KEY = 'ayash_admin_token';
+
 let token = localStorage.getItem(TOKEN_KEY) || '';
 let apps = [];
+
 const $ = id => document.getElementById(id);
 
-function toast(message, bad=false){const el=$('toast');el.textContent=message;el.className='toast show'+(bad?' bad':'');clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.className='toast',3500)}
-async function api(path, options={}){
-  const headers={'Content-Type':'application/json',...(options.headers||{})};
-  if(token) headers.Authorization='Bearer '+token;
-  let response;
-  try{response=await fetch(API_BASE+path,{...options,headers,mode:'cors'});}
-  catch(err){throw new Error('Network/CORS error: browser Worker tak connect nahi kar pa raha. Admin page GitHub Pages par hi open karein.');}
-  const raw=await response.text();let data={};
-  try{data=raw?JSON.parse(raw):{};}catch{throw new Error('Worker ne invalid response diya.');}
-  if(!response.ok){if(response.status===401){clearSession();showLogin();}throw new Error(data.error||data.message||('Request failed ('+response.status+')'));}
-  return data;
+function toast(message,bad=false){
+ const el=$('toast');
+ el.textContent=message;
+ el.className='toast show'+(bad?' bad':'');
+ clearTimeout(toast.timer);
+ toast.timer=setTimeout(()=>el.className='toast',3500);
 }
-function showLogin(){ $('dashboard').classList.add('hidden');$('loginScreen').classList.remove('hidden');$('loginNotice').className='notice';$('loginNotice').textContent=''; }
-function showDashboard(){ $('loginScreen').classList.add('hidden');$('dashboard').classList.remove('hidden');loadApps(); }
-function clearSession(){token='';localStorage.removeItem(TOKEN_KEY);}
-$('togglePass').addEventListener('click',()=>{const p=$('password');const show=p.type==='password';p.type=show?'text':'password';$('togglePass').textContent=show?'HIDE':'SHOW';});
-$('loginForm').addEventListener('submit',async e=>{
- e.preventDefault();const btn=$('loginBtn'),notice=$('loginNotice');btn.disabled=true;btn.textContent='VERIFYING ACCESS…';notice.className='notice';notice.textContent='';
- try{const result=await api('/api/admin/login',{method:'POST',body:JSON.stringify({username:ADMIN_USERNAME,password:$('password').value})});
- if(!result.token)throw new Error('Login response mein token nahi mila.');token=result.token;localStorage.setItem(TOKEN_KEY,token);$('password').value='';showDashboard();
- }catch(err){notice.textContent=err.message;notice.className='notice error';}
- finally{btn.disabled=false;btn.textContent='UNLOCK CONTROL CENTER  →';}
+
+async function api(path,options={}){
+ const headers={'Content-Type':'application/json',...(options.headers||{})};
+ if(token) headers.Authorization='Bearer '+token;
+
+ let response;
+ try{
+  response=await fetch(API_BASE+path,{...options,headers,mode:'cors'});
+ }catch(err){
+  throw new Error('Network/CORS error: Worker tak connect nahi ho pa raha. Admin page GitHub Pages par open karein.');
+ }
+
+ const raw=await response.text();
+ let data={};
+
+ try{data=raw?JSON.parse(raw):{};}
+ catch{throw new Error('Worker ne invalid response diya.');}
+
+ if(!response.ok){
+  if(response.status===401){
+   clearSession();
+   showLogin();
+  }
+  throw new Error(data.error||data.message||('Request failed ('+response.status+')'));
+ }
+ return data;
+}
+
+function showLogin(){
+ $('dashboard').classList.add('hidden');
+ $('loginScreen').classList.remove('hidden');
+ $('loginNotice').className='notice';
+ $('loginNotice').textContent='';
+}
+
+function showDashboard(){
+ $('loginScreen').classList.add('hidden');
+ $('dashboard').classList.remove('hidden');
+ loadApps();
+}
+
+function clearSession(){
+ token='';
+ localStorage.removeItem(TOKEN_KEY);
+}
+
+$('togglePass').addEventListener('click',()=>{
+ const p=$('password');
+ const show=p.type==='password';
+ p.type=show?'text':'password';
+ $('togglePass').textContent=show?'HIDE':'SHOW';
 });
-async function loadApps(){try{const data=await api('/api/admin/apps');apps=Array.isArray(data.apps)?data.apps:[];render();}catch(err){toast(err.message,true);}}
-function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function isPublished(a){return a.published===true||a.published===1||a.published==='1';}
-function tableMarkup(list){
- if(!list.length)return '<div class="empty">No apps found. Add your first app to get started.</div>';
- return '<div class="table-wrap"><table><thead><tr><th>Application</th><th>Version</th><th>Visibility</th><th>Actions</th></tr></thead><tbody>'+list.map(a=>`<tr><td><div class="app-name">${esc(a.name)}</div><div class="app-version">${esc(a.description||'No description')}</div></td><td>${esc(a.version||'—')}</td><td><span class="status ${isPublished(a)?'published':'unpublished'}">${isPublished(a)?'Published':'Hidden'}</span></td><td><div class="actions"><button class="small-btn" data-edit="${esc(a.id)}">Edit</button><button class="small-btn" data-toggle="${esc(a.id)}">${isPublished(a)?'Hide':'Publish'}</button><button class="small-btn danger" data-delete="${esc(a.id)}">Delete</button></div></td></tr>`).join('')+'</tbody></table></div>';
+  
+$('loginForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+
+ const btn=$('loginBtn');
+ const notice=$('loginNotice');
+
+ btn.disabled=true;
+ btn.textContent='VERIFYING ACCESS…';
+ notice.className='notice';
+ notice.textContent='';
+
+ try{
+  const result=await api('/api/admin/login',{
+   method:'POST',
+   body:JSON.stringify({
+    username:ADMIN_USERNAME,
+    password:$('password').value
+   })
+  });
+
+  if(!result.token) throw new Error('Login response mein token nahi mila.');
+
+  token=result.token;
+  localStorage.setItem(TOKEN_KEY,token);
+  $('password').value='';
+  showDashboard();
+
+ }catch(err){
+  notice.textContent=err.message;
+  notice.className='notice error';
+ }finally{
+  btn.disabled=false;
+  btn.textContent='UNLOCK CONTROL CENTER  →';
+ }
+});
+
+async function loadApps(){
+ try{
+  const data=await api('/api/admin/apps');
+  apps=Array.isArray(data.apps)?data.apps:[];
+  render();
+ }catch(err){
+  toast(err.message,true);
+ }
 }
+
+function esc(v){
+ return String(v??'').replace(/[&<>"']/g,c=>({
+ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+ }[c]));
+}
+
+function isPublished(a){
+ return a.published===true||a.published===1||a.published==='1';
+}
+
+function tableMarkup(list){
+ if(!list.length){
+  return '<div class="empty">No apps found. Add your first app to get started.</div>';
+ }
+
+ return '<div class="table-wrap"><table><thead><tr><th>Application</th><th>Version</th><th>Visibility</th><th>Actions</th></tr></thead><tbody>'+
+ list.map(a=>`<tr>
+ <td><div class="app-name">${esc(a.name)}</div>
+ <div class="app-version">${esc(a.description||'No description')}</div></td>
+ <td>${esc(a.version||'—')}</td>
+ <td><span class="status ${isPublished(a)?'published':'unpublished'}">${isPublished(a)?'Published':'Hidden'}</span></td>
+ <td><div class="actions">
+ <button class="small-btn" data-edit="${esc(a.id)}">Edit</button>
+ <button class="small-btn" data-toggle="${esc(a.id)}">${isPublished(a)?'Hide':'Publish'}</button>
+ <button class="small-btn danger" data-delete="${esc(a.id)}">Delete</button>
+ </div></td>
+ </tr>`).join('')+'</tbody></table></div>';
+}
+
 function render(){
  const pub=apps.filter(isPublished).length;
- $('totalCount').textContent=apps.length;$('publishedCount').textContent=pub;$('hiddenCount').textContent=apps.length-pub;
- $('overviewTable').innerHTML=tableMarkup(apps.slice(0,5));filterApps();
+ $('totalCount').textContent=apps.length;
+ $('publishedCount').textContent=pub;
+ $('hiddenCount').textContent=apps.length-pub;
+ $('overviewTable').innerHTML=tableMarkup(apps.slice(0,5));
+ filterApps();
 }
-function filterApps(){const q=($('searchInput').value||'').toLowerCase();$('appsTable').innerHTML=tableMarkup(apps.filter(a=>(a.name||'').toLowerCase().includes(q)||(a.description||'').toLowerCase().includes(q)));}
+
+function filterApps(){
+ const q=($('searchInput').value||'').toLowerCase();
+ $('appsTable').innerHTML=tableMarkup(apps.filter(a=>
+  (a.name||'').toLowerCase().includes(q)||
+  (a.description||'').toLowerCase().includes(q)
+ ));
+}
+
 function openModal(a=null){
- $('appForm').reset();$('appId').value=a?.id??'';$('modalTitle').textContent=a?'Edit app':'Add new app';
- $('appName').value=a?.name||'';$('appVersion').value=a?.version||'';$('iconUrl').value=a?.icon_url||'';$('apkUrl').value=a?.apk_url||'';$('tutorialUrl').value=a?.tutorial_url||'';$('description').value=a?.description||'';$('published').checked=a?isPublished(a):true;
+ $('appForm').reset();
+ $('appId').value=a?.id??'';
+ $('modalTitle').textContent=a?'Edit App':'Add New App';
+ $('appName').value=a?.name||'';
+ $('appVersion').value=a?.version||'';
+ $('iconUrl').value=a?.icon_url||'';
+ $('apkUrl').value=a?.apk_url||'';
+ $('tutorialUrl').value=a?.tutorial_url||'';
+ $('description').value=a?.description||'';
+ $('published').checked=a?isPublished(a):true;
  $('modalBackdrop').classList.remove('hidden');
 }
-function closeModal(){$('modalBackdrop').classList.add('hidden');}
+  
+function closeModal(){
+ $('modalBackdrop').classList.add('hidden');
+}
+
 async function saveApp(e){
- e.preventDefault();const id=$('appId').value;const payload={name:$('appName').value.trim(),version:$('appVersion').value.trim(),icon_url:$('iconUrl').value.trim(),apk_url:$('apkUrl').value.trim(),tutorial_url:$('tutorialUrl').value.trim(),description:$('description').value.trim(),published:$('published').checked};
- const btn=$('saveAppBtn');btn.disabled=true;btn.textContent='Saving…';
- try{await api(id?'/api/admin/apps/'+encodeURIComponent(id):'/api/admin/apps',{method:id?'PATCH':'POST',body:JSON.stringify(payload)});closeModal();toast(id?'App updated successfully':'App added successfully');await loadApps();}
- catch(err){toast(err.message,true);}finally{btn.disabled=false;btn.textContent='Save app';}
+ e.preventDefault();
+
+ const id=$('appId').value;
+ const payload={
+  name:$('appName').value.trim(),
+  version:$('appVersion').value.trim(),
+  icon_url:$('iconUrl').value.trim(),
+  apk_url:$('apkUrl').value.trim(),
+  tutorial_url:$('tutorialUrl').value.trim(),
+  description:$('description').value.trim(),
+  published:$('published').checked
+ };
+
+ const btn=$('saveAppBtn');
+ btn.disabled=true;
+ btn.textContent='Saving…';
+
+ try{
+  await api(id?'/api/admin/apps/'+encodeURIComponent(id):'/api/admin/apps',{
+   method:id?'PATCH':'POST',
+   body:JSON.stringify(payload)
+  });
+
+  closeModal();
+  toast(id?'App updated successfully':'App added successfully');
+  await loadApps();
+
+ }catch(err){
+  toast(err.message,true);
+ }finally{
+  btn.disabled=false;
+  btn.textContent='Save App';
+ }
 }
+
 async function handleTableAction(e){
- const edit=e.target.closest('[data-edit]'),toggle=e.target.closest('[data-toggle]'),del=e.target.closest('[data-delete]');
- if(edit){const a=apps.find(x=>String(x.id)===edit.dataset.edit);if(a)openModal(a);return;}
- if(toggle){const a=apps.find(x=>String(x.id)===toggle.dataset.toggle);if(!a)return;try{await api('/api/admin/apps/'+encodeURIComponent(a.id),{method:'PATCH',body:JSON.stringify({published:!isPublished(a)})});toast('Visibility updated');await loadApps();}catch(err){toast(err.message,true);}return;}
- if(del){const a=apps.find(x=>String(x.id)===del.dataset.delete);if(!a||!confirm('Delete "'+a.name+'"? This cannot be undone.'))return;try{await api('/api/admin/apps/'+encodeURIComponent(a.id),{method:'DELETE'});toast('App deleted');await loadApps();}catch(err){toast(err.message,true);}}
+ const edit=e.target.closest('[data-edit]');
+ const toggle=e.target.closest('[data-toggle]');
+ const del=e.target.closest('[data-delete]');
+
+ if(edit){
+  const a=apps.find(x=>String(x.id)===edit.dataset.edit);
+  if(a)openModal(a);
+  return;
+ }
+
+ if(toggle){
+  const a=apps.find(x=>String(x.id)===toggle.dataset.toggle);
+  if(!a)return;
+
+  try{
+   await api('/api/admin/apps/'+encodeURIComponent(a.id),{
+    method:'PATCH',
+    body:JSON.stringify({published:!isPublished(a)})
+   });
+   toast('Visibility updated');
+   await loadApps();
+  }catch(err){toast(err.message,true);}
+  return;
+ }
+
+ if(del){
+  const a=apps.find(x=>String(x.id)===del.dataset.delete);
+  if(!a||!confirm('Delete "'+a.name+'"? This cannot be undone.'))return;
+
+  try{
+   await api('/api/admin/apps/'+encodeURIComponent(a.id),{method:'DELETE'});
+   toast('App deleted');
+   await loadApps();
+  }catch(err){toast(err.message,true);}
+ }
 }
+
 function page(which){
  ['overviewView','appsView','healthView'].forEach(id=>$(id).classList.add('hidden'));
  ['navDashboard','navApps','navHealth'].forEach(id=>$(id).classList.remove('active'));
- const map={overview:['overviewView','navDashboard','Overview','Your store activity at a glance.'],apps:['appsView','navApps','App management','Manage your app catalogue and publishing status.'],health:['healthView','navHealth','API connection','Check your backend service availability.']};
- const m=map[which];$(m[0]).classList.remove('hidden');$(m[1]).classList.add('active');$('pageTitle').textContent=m[2];$('pageSub').textContent=m[3];$('sidebar').classList.remove('open');if(which==='health')checkHealth();
+
+ const map={
+  overview:['overviewView','navDashboard','Overview','Your store activity at a glance.'],
+  apps:['appsView','navApps','App Management','Manage your app catalogue and publishing status.'],
+  health:['healthView','navHealth','API Connection','Check your backend service availability.']
+ };
+
+ const m=map[which];
+ $(m[0]).classList.remove('hidden');
+ $(m[1]).classList.add('active');
+ $('pageTitle').textContent=m[2];
+ $('pageSub').textContent=m[3];
+ $('sidebar').classList.remove('open');
+
+ if(which==='health')checkHealth();
 }
-async function checkHealth(){const badge=$('healthBadge'),txt=$('healthText');badge.className='status unpublished';badge.textContent='Checking';txt.textContent='Connecting to Worker…';try{const data=await api('/api/health');if(data.status==='online'){badge.className='status published';badge.textContent='Online';txt.textContent='Worker is online. Database: '+(data.database?'Connected':'Not confirmed')+'.';}else{badge.textContent='Warning';txt.textContent=JSON.stringify(data);}}catch(err){badge.className='status unpublished';badge.textContent='Offline';txt.textContent=err.message;}}
-$('navDashboard').onclick=()=>page('overview');$('navApps').onclick=()=>page('apps');$('navHealth').onclick=()=>page('health');
-$('addAppBtn').onclick=$('addFromOverview').onclick=()=>openModal();$('refreshBtn').onclick=loadApps;$('searchInput').addEventListener('input',filterApps);
-$('overviewTable').addEventListener('click',handleTableAction);$('appsTable').addEventListener('click',handleTableAction);
-$('appForm').addEventListener('submit',saveApp);$('closeModal').onclick=$('cancelModal').onclick=closeModal;$('modalBackdrop').addEventListener('click',e=>{if(e.target===$('modalBackdrop'))closeModal();});
-$('checkHealth').onclick=checkHealth;$('menuBtn').onclick=()=>$('sidebar').classList.toggle('open');
-function logout(){clearSession();showLogin();toast('You have signed out.');}
+
+async function checkHealth(){
+ const badge=$('healthBadge');
+ const txt=$('healthText');
+
+ badge.className='status unpublished';
+ badge.textContent='Checking';
+ txt.textContent='Connecting to Worker…';
+
+ try{
+  const data=await api('/api/health');
+
+  if(data.status==='online'){
+   badge.className='status published';
+   badge.textContent='Online';
+   txt.textContent='Worker is online. Database: '+(data.database?'Connected':'Not confirmed')+'.';
+  }else{
+   badge.textContent='Warning';
+   txt.textContent=JSON.stringify(data);
+  }
+ }catch(err){
+  badge.className='status unpublished';
+  badge.textContent='Offline';
+  txt.textContent=err.message;
+ }
+}
+  
+$('navDashboard').onclick=()=>page('overview');
+$('navApps').onclick=()=>page('apps');
+$('navHealth').onclick=()=>page('health');
+
+$('addAppBtn').onclick=$('addFromOverview').onclick=()=>openModal();
+$('refreshBtn').onclick=loadApps;
+$('searchInput').addEventListener('input',filterApps);
+
+$('overviewTable').addEventListener('click',handleTableAction);
+$('appsTable').addEventListener('click',handleTableAction);
+
+$('appForm').addEventListener('submit',saveApp);
+$('closeModal').onclick=$('cancelModal').onclick=closeModal;
+
+$('modalBackdrop').addEventListener('click',e=>{
+ if(e.target===$('modalBackdrop'))closeModal();
+});
+
+$('checkHealth').onclick=checkHealth;
+$('menuBtn').onclick=()=>$('sidebar').classList.toggle('open');
+
+function logout(){
+ clearSession();
+ showLogin();
+ toast('You have signed out.');
+}
+
 $('logoutBtn').onclick=$('topLogout').onclick=logout;
-async function init(){if(!token){showLogin();return;}try{await api('/api/admin/apps');showDashboard();}catch{clearSession();showLogin();}}
+
+async function init(){
+ if(!token){
+  showLogin();
+  return;
+ }
+
+ try{
+  await api('/api/admin/apps');
+  showDashboard();
+ }catch{
+  clearSession();
+  showLogin();
+ }
+}
+
 init();
 })();
 </script>
 </body>
 </html>
+
+  
